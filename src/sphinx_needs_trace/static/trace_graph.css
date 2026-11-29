@@ -1,0 +1,37 @@
+/* The standalone trace graph page of the trace-graph directive (sphinx_needs_trace/graph.py). */
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 13px; margin: 0; height: 100vh; overflow: hidden; color: #212529; display: flex; }
+/* Left: where to start. */
+#side { width: 300px; flex: none; border-right: 1px solid #dee2e6; background: #fff; display: flex; flex-direction: column; }
+#side h1 { font-size: 15px; margin: 0; padding: 14px 16px 4px; }
+#side p { margin: 0; padding: 0 16px 10px; color: #6c757d; }
+#side a { display: block; padding: 12px 16px 0; color: #0b5ed7; text-decoration: none; }
+#search { margin: 0 16px 10px; height: 34px; box-sizing: border-box; padding: 0 12px; border: 1px solid #ced4da; border-radius: 4px; font-size: 14px; outline: none; }
+#search:focus { border-color: #007bff; }
+#list { overflow-y: auto; flex: 1; border-top: 1px solid #eee; }
+#list h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #6c757d; margin: 0; padding: 12px 16px 4px; }
+#list div { padding: 6px 16px; cursor: pointer; }
+#list div:hover { background: #f1f6ff; }
+#list div.current { background: #e7f1ff; }
+#list b { display: block; font-weight: 600; }
+#list span { color: #6c757d; font-size: 12px; }
+.warn { color: #c92a2a; }
+/* Right: the graph and what floats on it. */
+#main { position: relative; flex: 1; }
+#cy { position: absolute; inset: 0; background: #fafbfc; }
+.panel { position: absolute; z-index: 10; background: rgba(255,255,255,.96); border: 1px solid rgba(0,0,0,.08);
+         border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+#bar { top: 16px; left: 16px; padding: 8px 10px; display: flex; gap: 10px; align-items: center; }
+#view-title { font-weight: 600; font-size: 14px; }
+#view-count { color: #6c757d; }
+#bar label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; margin-left: 6px; }
+.btn { height: 32px; padding: 0 12px; background: #fff; color: #495057; border: 1px solid #ced4da; border-radius: 4px;
+       font-size: 13px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { background: #f8f9fa; border-color: #adb5bd; color: #212529; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.primary { background: #0b5ed7; border-color: #0b5ed7; color: #fff; }
+#zoom { right: 16px; bottom: 16px; padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+#zoom .btn { width: 32px; padding: 0; justify-content: center; font-size: 16px; }
+/* What you can do with the box you clicked. */
+#selection { left: 50%; bottom: 16px; transform: translateX(-50%); padding: 10px 12px; display: none; align-items: center; gap: 10px; white-space: nowrap; }
+#selection .name { max-width: 380px; overflow: hidden; text-overflow: ellipsis; }
+#selection .name span { color: #6c757d; }

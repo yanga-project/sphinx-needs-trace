@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="light" tests="2" errors="0" failures="1" skipped="0" time="0.02">
+    <testcase classname="light" name="switches_on" time="0.01"/>
+    <testcase classname="light" name="switches_on_twice" time="0.01">
+      <failure message="still off">assert on</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

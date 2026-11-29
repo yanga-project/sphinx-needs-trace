@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trace graph: __TITLE__</title>
+<link rel="stylesheet" href="_static/trace_graph.css">
+</head>
+<body>
+<div id="side">
+  <a href="__BACK__">← Back to the report</a>
+  <h1>__TITLE__</h1>
+  <p>Choose a trace item. The graph shows everything it traces to, up and down.</p>
+  <input id="search" placeholder="Search any ID or title…" autocomplete="off">
+  <div id="list"></div>
+</div>
+
+<div id="main">
+  <div id="cy"></div>
+  <div id="bar" class="panel">
+    <button class="btn" id="back" title="The view you had before">← Back</button>
+    <button class="btn" id="overview" title="Back to the view the page starts with">⌂ Start view</button>
+    <span><span id="view-title"></span> <span id="view-count"></span></span>
+    <label title="Show the test results too; there may be many"><input type="checkbox" id="show-results"> Test results</label>
+  </div>
+  <div id="zoom" class="panel">
+    <button class="btn" id="zoom-in" title="Zoom in">+</button>
+    <button class="btn" id="zoom-out" title="Zoom out">−</button>
+    <button class="btn" id="fit" title="Fit everything shown into the window">⤢</button>
+  </div>
+  <div id="selection" class="panel">
+    <div class="name"></div>
+    <button class="btn primary" id="trace" title="Redraw with everything this item traces to, up and down">Show its whole trace</button>
+    <button class="btn" id="only" title="Redraw with only this box and the boxes directly linked to it">Hide everything else</button>
+    <button class="btn" id="open" title="Open the entry of this trace item in this report">Open in report</button>
+  </div>
+</div>
+
+__DATA__
+<script src="_static/cytoscape.min.js"></script>
+<script src="_static/trace_graph.js"></script>
+</body>
+</html>
