@@ -12,7 +12,7 @@ from sphinx_needs.api import add_field
 from sphinx_needs_trace import findings, graph
 from sphinx_needs_trace.merge import merge_needs_files, merge_trace_items, needs_file
 
-__version__ = "0.0.0"
+__version__ = "0.1.0"
 
 __all__ = ["merge_needs_files", "merge_trace_items", "needs_file", "setup"]
 

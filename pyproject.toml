@@ -4,7 +4,7 @@ requires = [ "poetry-core>=2,<3" ]
 
 [project]
 name = "sphinx-needs-trace"
-version = "0.0.0"
+version = "0.1.0"
 description = "Traceability findings, totals, an interactive trace graph and a merge of needs.json files for sphinx-needs."
 readme = "README.md"
 license = "MIT"
