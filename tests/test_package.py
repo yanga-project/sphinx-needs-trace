@@ -1,6 +1,8 @@
 import ast
+import json
 import re
 import runpy
+import shutil
 import sys
 import zipfile
 from pathlib import Path
@@ -35,8 +37,9 @@ def test_code_names_no_type_and_no_link_of_the_sample_project() -> None:
     sources = [*PACKAGE.rglob("*.py"), PACKAGE / "static/trace_graph.js", PACKAGE / "trace_graph_page.html"]
     assert len(sources) >= 6
 
-    # Act
-    named = {(source.name, name) for source in sources for name in names if re.search(rf"[\"'`]{name}[\"'`]", source.read_text(encoding="utf-8"))}
+    # Act: `field_type == "links"` reads the field type that a needs.json schema gives every link field, not a link type.
+    texts = {source: source.read_text(encoding="utf-8").replace('field_type == "links"', "") for source in sources}
+    named = {(source.name, name) for source, text in texts.items() for name in names if re.search(rf"[\"'`]{name}[\"'`]", text)}
 
     # Assert
     assert named == set()
@@ -66,8 +69,30 @@ def test_docs_describe_the_directives_and_the_merge(tmp_path: Path) -> None:
         "trace-graph",
         ":platforms:",
         ":start:",
+        "merge_needs_files",
         "merge_trace_items",
         "needs_file",
         "Merge first, then check",
     ]:
         assert name in text
+
+
+def test_docs_merge_example_runs(tmp_path: Path, sample_out: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # Arrange: the folders the example names, with the needs.json of a real build.
+    example = re.search(r"```python\n(import json\n.*?)```", (ROOT / "docs/merge.md").read_text(encoding="utf-8"), re.DOTALL)
+    assert example is not None
+    for folder in ["build/pc", "build/target", "docs"]:
+        (tmp_path / folder).mkdir(parents=True)
+    for platform in ["pc", "target"]:
+        shutil.copy(sample_out / "needs.json", tmp_path / "build" / platform / "needs.json")
+    monkeypatch.chdir(tmp_path)
+
+    # Act
+    exec(example.group(1), {})  # noqa: S102
+
+    # Assert
+    merged = json.loads((tmp_path / "docs/merged_needs.json").read_text(encoding="utf-8"))
+    built = json.loads((sample_out / "needs.json").read_text(encoding="utf-8"))
+    needs = merged["versions"][merged["current_version"]]["needs"]
+    assert set(needs) == set(built["versions"][built["current_version"]]["needs"])
+    assert all(item["platforms"] == ["pc", "target"] for item in needs.values())

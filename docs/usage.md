@@ -36,7 +36,7 @@ The rule of a finding is the `id` of the schema rule.
 
 Options:
 
-- `:platforms:` adds the column "Platforms" with the `platforms` field of each trace item. Trace items have this field after a [merge](merge.md).
+- `:platforms:` adds the column "Platforms" with the `platforms` field of each trace item. Trace items have this field after a [merge](merge.md). The extension declares `platforms` and `conflicting_fields` as fields of sphinx-needs, so a project must not declare them in `needs_fields`.
 
 Special cases:
 

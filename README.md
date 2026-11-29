@@ -5,7 +5,7 @@ A Sphinx extension for projects that use [sphinx-needs](https://sphinx-needs.rea
 - `traceability-findings`: the findings of the sphinx-needs schema rules as a table.
 - `traceability-totals`: total, traced and missing per type.
 - `trace-graph`: a link to an interactive trace graph page with search and a view per trace item.
-- `merge_trace_items` and `needs_file`: merge the `needs.json` files of several builds of one product into one file that `needimport` reads.
+- `merge_needs_files`: merge the `needs.json` files of several builds of one product into one file that `needimport` reads.
 
 A trace item is one element of the trace chain: a requirement, a spec, an implementation, a test, a test result. sphinx-needs calls it a "need".
 

@@ -1,6 +1,6 @@
 # AI Agent Development Guide
 
-`sphinx-needs-trace` is a Sphinx extension (`sphinx_needs_trace`) on top of sphinx-needs: the directives `traceability-findings`, `traceability-totals` and `trace-graph`, the standalone trace graph page, and the plain functions `merge_trace_items` and `needs_file`. The usage docs are in [docs/](docs/); the open work is in [docs/backlog/](docs/backlog/README.md).
+`sphinx-needs-trace` is a Sphinx extension (`sphinx_needs_trace`) on top of sphinx-needs: the directives `traceability-findings`, `traceability-totals` and `trace-graph`, the standalone trace graph page, and the plain functions `merge_needs_files`, `merge_trace_items` and `needs_file`. The usage docs are in [docs/](docs/); the open work is in [docs/backlog/](docs/backlog/README.md).
 
 ## Terms
 
@@ -11,7 +11,7 @@ A **trace item** is one element of the trace chain (a requirement, a spec, an im
 ```text
 src/sphinx_needs_trace/
 ├── __init__.py   # setup() of the extension, the public functions
-├── merge.py      # merge_trace_items, needs_file: no Sphinx
+├── merge.py      # merge_needs_files, merge_trace_items, needs_file: no Sphinx
 ├── findings.py   # traceability-findings, traceability-totals
 ├── graph.py      # trace-graph and the graph page
 ├── trace_graph_page.html
